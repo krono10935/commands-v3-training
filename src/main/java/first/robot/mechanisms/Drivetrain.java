@@ -4,7 +4,7 @@ import java.util.function.DoubleSupplier;
 import org.wpilib.command3.Command;
 import org.wpilib.command3.Mechanism;
 import org.wpilib.drivers.motor.PWMSparkMax;
-import org.wpilib.hardware.rotation.Encoder;
+import org.wpilib.hardware.rotation.QuadratureEncoder;
 
 /**
  * A complete, finished mechanism. Read this one first: the Intake and the Elevator follow the same
@@ -16,7 +16,7 @@ public class Drivetrain implements Mechanism {
   // 1. Hardware is private. Nobody outside this class can touch a motor.
   private final PWMSparkMax leftMotor = new PWMSparkMax(0);
   private final PWMSparkMax rightMotor = new PWMSparkMax(1);
-  private final Encoder encoder = new Encoder(0, 1);
+  private final QuadratureEncoder encoder = new QuadratureEncoder(0, 1);
 
   public Drivetrain() {
     encoder.setDistancePerPulse(0.001); // one pulse is one millimeter
