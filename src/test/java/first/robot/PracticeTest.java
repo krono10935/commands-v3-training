@@ -8,7 +8,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.wpilib.command3.Command;
 import org.wpilib.command3.Scheduler;
-import org.wpilib.driverstation.internal.DriverStationBackend;
+import org.wpilib.driverstation.RobotState;
 import org.wpilib.hardware.hal.HAL;
 import org.wpilib.hardware.hal.OpModeOption;
 import org.wpilib.hardware.hal.RobotMode;
@@ -34,7 +34,7 @@ public abstract class PracticeTest {
     SimHooks.pauseTiming();
     if (sharedRobot == null) {
       sharedRobot = new Robot();
-      DriverStationBackend.observeUserProgramStarting();
+      RobotState.observeUserProgramStarting();
     }
     robot = sharedRobot;
     robot.sim.reset();

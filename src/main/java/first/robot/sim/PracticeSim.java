@@ -1,8 +1,8 @@
 package first.robot.sim;
 
 import org.wpilib.simulation.DIOSim;
-import org.wpilib.simulation.EncoderSim;
 import org.wpilib.simulation.PWMMotorControllerSim;
+import org.wpilib.simulation.QuadratureEncoderSim;
 
 /**
  * A tiny pretend world, so the code can be tested without a robot. You do not need to read or
@@ -16,9 +16,9 @@ public class PracticeSim {
   private final PWMMotorControllerSim rollers = new PWMMotorControllerSim(2);
   private final PWMMotorControllerSim elevator = new PWMMotorControllerSim(3);
 
-  private final EncoderSim driveEncoder = EncoderSim.createForChannel(0);
+  private final QuadratureEncoderSim driveEncoder = QuadratureEncoderSim.createForChannel(0);
   private final DIOSim beamBreak = new DIOSim(2);
-  private final EncoderSim elevatorEncoder = EncoderSim.createForChannel(3);
+  private final QuadratureEncoderSim elevatorEncoder = QuadratureEncoderSim.createForChannel(3);
 
   private double distance;
   private double height;

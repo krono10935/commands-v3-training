@@ -3,7 +3,7 @@ package first.robot.mechanisms;
 import org.wpilib.command3.Command;
 import org.wpilib.command3.Mechanism;
 import org.wpilib.drivers.motor.PWMSparkMax;
-import org.wpilib.hardware.rotation.Encoder;
+import org.wpilib.hardware.rotation.QuadratureEncoder;
 
 /**
  * Lifts the intake. Gravity pulls it down whenever the motor is off.
@@ -20,7 +20,7 @@ public class Elevator implements Mechanism {
   private static final double HOLD = 0.1;
 
   private final PWMSparkMax motor = new PWMSparkMax(3);
-  private final Encoder encoder = new Encoder(3, 4);
+  private final QuadratureEncoder encoder = new QuadratureEncoder(3, 4);
 
   public Elevator() {
     encoder.setDistancePerPulse(0.001); // one pulse is one millimeter
