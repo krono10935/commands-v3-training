@@ -24,7 +24,7 @@ public class Elevator implements Mechanism {
 
   public Elevator() {
     encoder.setDistancePerPulse(0.001); // one pulse is one millimeter
-    // TODO 4a: make holdPosition() the default command
+    setDefaultCommand(holdPosition());
   }
 
   public double getHeight() {
@@ -43,13 +43,21 @@ public class Elevator implements Mechanism {
 
   /** Exercise 4a: stay where you are, forever. */
   public Command holdPosition() {
-    return idle(); // TODO: replace this line. Hint: look at Drivetrain.stop()
+    return runRepeatedly(() -> {
+      motor.setThrottle(HOLD);
+    }).named("Hold position"); // TODO: replace this line. Hint: look at Drivetrain.stop()
   }
 
   /** Exercise 4b: move to a height, and finish when we get there. */
   public Command goTo(double meters) {
     // TODO: while we are not at the height, take one step toward it.
     //       What must every loop inside a command do?
-    return idle(); // replace this line
+    return run(coro -> {
+      while (!isAt(meters)) {
+        stepToward(meters);
+        coro.yield();
+      }
+
+    }).named("goTo"); // replace this line
   }
 }

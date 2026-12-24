@@ -21,7 +21,11 @@ public class Ex2Coroutines {
   /** 2a: print from, from-1, ... 1 with one second between numbers, then "Liftoff!". */
   public static Command countdown(int from) {
     return Command.noRequirements(coroutine -> {
-          // TODO. Hint: a for loop, and coroutine.wait(Seconds.of(1))
+            for(int i = from; i>= 1; i--){
+              System.out.println(i);
+              coroutine.wait(Seconds.of(1));
+            }
+            System.out.println("Liftoff!");
         })
         .named("Countdown from " + from);
   }
@@ -29,8 +33,9 @@ public class Ex2Coroutines {
   /** 2b: wait until the condition is true, then print "Ready!". */
   public static Command announceWhen(BooleanSupplier condition) {
     return Command.noRequirements(coroutine -> {
-          // TODO. Hint: one coroutine method does all the waiting
-        })
-        .named("Announce when ready");
+        coroutine.waitUntil(condition);
+        System.out.println("Ready!");
+        // TODO. Hint: one coroutine method does all the waiting
+      }).named("Announce when ready");
   }
 }
